@@ -1,0 +1,7 @@
+# Local JavaScript dependencies
+node_modules/
+
+# Local environment settings
+.env
+.env.*
+!.env.example
