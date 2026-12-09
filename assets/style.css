@@ -13,6 +13,7 @@
 }
 
 .home {
+  --map-scrim: linear-gradient(#000d 7rem, transparent 14rem);
   min-block-size: 100dvh;
 }
 
@@ -22,7 +23,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(#000d 7rem, transparent 14rem),
+  background: var(--map-scrim),
     #000 url("hero-banner-2.avif") center / cover no-repeat;
 }
 
@@ -57,11 +58,11 @@ nav {
 .contents summary {
   display: grid;
   place-items: center;
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
   box-sizing: border-box;
-  padding-inline: 0.6rem;
-  font-size: 1.125rem;
+  padding-inline: 0.35rem;
+  font-size: 1.375rem;
 }
 
 a,
@@ -121,7 +122,6 @@ summary:focus-visible {
   padding: 0.25rem;
   text-align: end;
   background: #000;
-  border: 1px solid #fff6;
   list-style: none;
 }
 
@@ -132,7 +132,15 @@ summary:focus-visible {
 
 @media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem) {
   :root {
-    --bottom-nav-space: calc(3.75rem + env(safe-area-inset-bottom));
+    --bottom-nav-space: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  .home {
+    --map-scrim: linear-gradient(to top, #000a var(--bottom-nav-space), transparent 12rem);
+  }
+
+  .home .site-header {
+    background: none;
   }
 
   body {
