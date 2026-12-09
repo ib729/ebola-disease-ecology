@@ -1,8 +1,14 @@
+@font-face {
+  font-family: "Geist Serif";
+  src: url("fonts/GeistSerif-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   background: #000;
   color: #fff;
-  font: 1.0625rem/1.55 ui-monospace, monospace;
+  font: 1.0625rem/1.55 "Geist Serif", Georgia, serif;
 }
 
 .home {
@@ -26,13 +32,11 @@ nav {
 
 .site-header {
   padding-block: 1.25rem 0.75rem;
-  font-size: 0.875rem;
 }
 
 a {
   color: inherit;
   cursor: pointer;
-  font-weight: bold;
   text-underline-offset: 0.15em;
 }
 
