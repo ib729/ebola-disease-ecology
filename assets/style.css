@@ -14,7 +14,7 @@
 .home {
   min-block-size: 100dvh;
   background: linear-gradient(#000d 7rem, transparent 14rem),
-    #000 url("hero-banner.avif") center / cover no-repeat;
+    #000 url("hero-banner-2.avif") center / cover no-repeat;
 }
 
 body {
@@ -25,35 +25,36 @@ body {
 
 nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  column-gap: clamp(1.5rem, 3vw, 3rem);
-  row-gap: 0.5rem;
+  align-items: start;
+  justify-content: space-between;
 }
 
 .site-header {
   padding-block: 1.25rem 0.75rem;
 }
 
-a {
+a,
+summary {
   color: inherit;
   cursor: pointer;
   text-underline-offset: 0.15em;
 }
 
-a[aria-current="page"] {
-  text-decoration-style: double;
+summary {
+  text-decoration: underline;
 }
 
 @media (hover: hover) {
-  a:hover {
+  a:hover,
+  summary:hover {
     background: #fff;
     color: #000;
     text-decoration: none;
   }
 }
 
-a:focus-visible {
+a:focus-visible,
+summary:focus-visible {
   background: #fff;
   color: #000;
   text-decoration: none;
@@ -62,4 +63,37 @@ a:focus-visible {
 :focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+
+.contents {
+  position: relative;
+}
+
+.contents summary {
+  list-style: none;
+}
+
+.contents summary::-webkit-details-marker {
+  display: none;
+}
+
+.contents ul {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: 80vw;
+  margin: 0;
+  padding: 0.25rem;
+  text-align: end;
+  background: #000;
+  border: 1px solid #fff6;
+  list-style: none;
+}
+
+.contents li a {
+  display: block;
+  padding: 0.35rem 0.65rem;
 }
