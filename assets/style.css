@@ -14,21 +14,19 @@
 
 .home {
   --map-scrim: linear-gradient(#000d 7rem, transparent 14rem);
-  min-block-size: 100dvh;
 }
 
 .home::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
-  background: var(--map-scrim),
-    #000 url("hero-banner-2.avif") center / cover no-repeat;
+  background: var(--map-scrim);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home::before {
+  .map-plates {
     animation: map-fade-in 400ms ease-out;
   }
 }
@@ -44,6 +42,35 @@ body {
   padding-inline: var(--page-gutter);
 }
 
+.home body {
+  max-inline-size: none;
+  padding: 0;
+}
+
+.map-plates {
+  --plate-height: max(100dvh, 56.25vw);
+}
+
+.map-plates img {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--plate-height);
+  object-fit: cover;
+}
+
+.map-plates img + img {
+  /* Plates 3 and 4 share about 41% of their height. */
+  --overlap: 0.4072;
+  margin-block-start: calc(-1 * var(--plate-height) * var(--overlap));
+  mask-image: linear-gradient(transparent, #000 calc(100% * var(--overlap)));
+}
+
+.map-plates img:nth-child(2) {
+  /* The first join has different linework, so blend across a shorter overlap. */
+  --overlap: 0.16;
+}
+
 nav {
   display: flex;
   align-items: start;
@@ -52,6 +79,18 @@ nav {
 
 .site-header {
   padding-block: 1.25rem 0.75rem;
+}
+
+.home .site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding-inline: var(--page-gutter);
+}
+
+.home .site-header nav {
+  max-inline-size: 72rem;
+  margin-inline: auto;
 }
 
 .site-header nav > a,
@@ -145,6 +184,8 @@ summary:focus-visible {
   }
 
   .home .site-header {
+    inset-block-start: auto;
+    inset-block-end: 0;
     background: none;
   }
 
