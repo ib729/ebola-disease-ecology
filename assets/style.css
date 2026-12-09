@@ -83,6 +83,7 @@ summary {
     background: #fff;
     color: #000;
     text-decoration: none;
+    text-shadow: none;
   }
 }
 
@@ -91,6 +92,7 @@ summary:focus-visible {
   background: #fff;
   color: #000;
   text-decoration: none;
+  text-shadow: none;
 }
 
 :focus-visible {
@@ -121,8 +123,11 @@ summary:focus-visible {
   margin: 0;
   padding: 0.25rem;
   text-align: end;
-  background: #000;
   list-style: none;
+}
+
+.home .contents ul {
+  text-shadow: 0 0 4px #000, 0 1px 7px #000;
 }
 
 .contents li a {
