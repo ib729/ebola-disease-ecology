@@ -26,7 +26,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .map-plates {
+  .map-strip {
     animation: map-fade-in 400ms ease-out;
   }
 }
@@ -47,28 +47,13 @@ body {
   padding: 0;
 }
 
-.map-plates {
-  --plate-height: max(100dvh, 56.25vw);
-}
-
-.map-plates img {
-  position: relative;
+.map-strip {
   display: block;
   inline-size: 100%;
-  block-size: var(--plate-height);
+  block-size: auto;
+  /* Use the small viewport so collapsing mobile browser bars don't rescale the map. */
+  min-block-size: 243svh;
   object-fit: cover;
-}
-
-.map-plates img + img {
-  /* Plates 3 and 4 share about 41% of their height. */
-  --overlap: 0.4072;
-  margin-block-start: calc(-1 * var(--plate-height) * var(--overlap));
-  mask-image: linear-gradient(transparent, #000 calc(100% * var(--overlap)));
-}
-
-.map-plates img:nth-child(2) {
-  /* The first join has different linework, so blend across a shorter overlap. */
-  --overlap: 0.16;
 }
 
 nav {
