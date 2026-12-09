@@ -18,6 +18,10 @@ contents.addEventListener('focusout', ({ relatedTarget }) => {
   if (!contents.contains(relatedTarget) && !contents.matches(':hover')) contents.open = false;
 });
 
+document.addEventListener('pointerdown', event => {
+  if (!contents.contains(event.target)) contents.open = false;
+});
+
 contents.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !contents.open) return;
   event.preventDefault();

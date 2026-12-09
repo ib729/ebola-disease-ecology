@@ -5,6 +5,7 @@
 }
 
 :root {
+  --page-gutter: clamp(1rem, 6vw, 6rem);
   color-scheme: dark;
   background: #000;
   color: #fff;
@@ -39,7 +40,7 @@
 body {
   max-inline-size: 72rem;
   margin: 0 auto;
-  padding-inline: clamp(1rem, 6vw, 6rem);
+  padding-inline: var(--page-gutter);
 }
 
 nav {
@@ -52,10 +53,22 @@ nav {
   padding-block: 1.25rem 0.75rem;
 }
 
+.site-header nav > a,
+.contents summary {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  box-sizing: border-box;
+  padding-inline: 0.6rem;
+  font-size: 1.125rem;
+}
+
 a,
 summary {
   color: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: #fff3;
   text-underline-offset: 0.15em;
 }
 
@@ -115,4 +128,37 @@ summary:focus-visible {
 .contents li a {
   display: block;
   padding: 0.35rem 0.65rem;
+}
+
+@media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem) {
+  :root {
+    --bottom-nav-space: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+
+  body {
+    padding-block-end: var(--bottom-nav-space);
+  }
+
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 2;
+    padding: 0.5rem var(--page-gutter) calc(0.5rem + env(safe-area-inset-bottom));
+    background: #000e;
+  }
+
+  .contents ul {
+    inset-block-start: auto;
+    inset-block-end: 100%;
+    max-block-size: calc(100dvh - var(--bottom-nav-space) - 0.5rem);
+    overflow-y: auto;
+  }
+
+  .contents li a {
+    display: grid;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 2.75rem;
+  }
 }
