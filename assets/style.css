@@ -72,25 +72,28 @@ main {
   margin-block-start: clamp(2.5rem, 7vw, 6rem);
 }
 
+.chapter-index {
+  margin-block-start: 2rem;
+}
+
 h1,
-h2,
-h3 {
+h2 {
   margin: 0;
   line-height: 1.15;
 }
 
 h1 {
-  max-inline-size: 18ch;
   font-size: clamp(2rem, 5vw, 4.5rem);
   overflow-wrap: anywhere;
 }
 
-h2 {
-  font-size: clamp(1.125rem, 2.25vw, 1.5rem);
+.feature h1 {
+  max-inline-size: 18ch;
 }
 
-h3 {
-  font-size: 1rem;
+h2,
+.chapter-index > h1 {
+  font-size: clamp(1.125rem, 2.25vw, 1.5rem);
 }
 
 p {
@@ -143,10 +146,6 @@ figcaption {
   margin-block-start: 0.75rem;
   font-size: 0.875rem;
   color: #fff9;
-}
-
-.chapter-index {
-  margin-block-start: clamp(3rem, 7vw, 6rem);
 }
 
 .chapter-list,
