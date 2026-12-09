@@ -7,45 +7,50 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Ebola Disease Ecology</h1>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="index.html" aria-current="page">Ebola Disease Ecology</a>
     <nav aria-label="Sections">
-      <a href="#history-and-medicalization">History and Medicalization</a>
-      <a href="#who-gets-sick-and-why">Who Gets Sick and Why</a>
-      <a href="#living-through-ebola">Living Through Ebola</a>
-      <a href="#policy-recommendations">Policy Recommendations</a>
+      <a href="history-and-medicalization.html">History and Medicalization</a>
+      <a href="who-gets-sick-and-why.html">Who Gets Sick and Why</a>
+      <a href="living-through-ebola.html">Living Through Ebola</a>
+      <a href="policy-recommendations.html">Policy Recommendations</a>
+      <a href="sources.html">Sources</a>
     </nav>
   </header>
 
-  <main>
-    <section>
-      <h2 id="history-and-medicalization" tabindex="-1">History and Medicalization</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero, sed cursus ante dapibus diam.</p>
-    </section>
+  <main id="main" tabindex="-1">
+    <div class="feature">
+      <div>
+        <p class="eyebrow">Group project / Disease ecology</p>
+        <h1>Ebola Disease Ecology</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent libero, sed cursus ante dapibus diam.</p>
+      </div>
+      <figure class="visual">
+        <div class="visual-placeholder">Opening visual</div>
+        <figcaption>Reserve this space for a map, illustration, or photograph that introduces the project.</figcaption>
+      </figure>
+    </div>
 
-    <section>
-      <h2 id="who-gets-sick-and-why" tabindex="-1">Who Gets Sick and Why</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
-    </section>
-
-    <section>
-      <h2 id="living-through-ebola" tabindex="-1">Living Through Ebola</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sagittis ipsum. Praesent mauris, fusce nec tellus sed augue semper porta.</p>
-    </section>
-
-    <section>
-      <h2 id="policy-recommendations" tabindex="-1">Policy Recommendations</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris massa. Vestibulum lacinia arcu eget nulla.</p>
-    </section>
-
-    <section>
-      <h2>Sources</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <ul>
-        <li>[Source link]</li>
-        <li>[Source link]</li>
-        <li>[Source link]</li>
-        <li>[Source link]</li>
+    <section class="chapter-index" aria-labelledby="chapter-index-title">
+      <h2 id="chapter-index-title">Explore the ecology</h2>
+      <ul class="chapter-list" role="list">
+        <li id="history-and-medicalization">
+          <span class="eyebrow">01</span>
+          <h3><a href="history-and-medicalization.html">History and Medicalization</a></h3>
+        </li>
+        <li id="who-gets-sick-and-why">
+          <span class="eyebrow">02</span>
+          <h3><a href="who-gets-sick-and-why.html">Who Gets Sick and Why</a></h3>
+        </li>
+        <li id="living-through-ebola">
+          <span class="eyebrow">03</span>
+          <h3><a href="living-through-ebola.html">Living Through Ebola</a></h3>
+        </li>
+        <li id="policy-recommendations">
+          <span class="eyebrow">04</span>
+          <h3><a href="policy-recommendations.html">Policy Recommendations</a></h3>
+        </li>
       </ul>
     </section>
   </main>
