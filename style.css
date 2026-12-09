@@ -45,13 +45,14 @@ nav {
 }
 
 nav a {
-  border: 1px solid #fff;
-  padding: 0.4rem 0.7rem;
+  padding-inline: 0.04em;
+  margin-inline: -0.04em;
   background: #000;
   color: #fff;
   cursor: pointer;
   font-weight: bold;
-  text-decoration: none;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
   transition: background-color 600ms, color 600ms;
 }
 
@@ -59,8 +60,16 @@ nav a {
   nav a:hover {
     background: #fff;
     color: #000;
+    text-decoration: none;
     transition: none;
   }
+}
+
+nav a:focus-visible {
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  transition: none;
 }
 
 :focus-visible {
