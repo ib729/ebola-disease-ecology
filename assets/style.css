@@ -6,6 +6,7 @@
 
 :root {
   --page-gutter: clamp(1rem, 6vw, 6rem);
+  --nav-inline-padding: 0.35rem;
   color-scheme: dark;
   background: #000;
   color: #fff;
@@ -25,7 +26,15 @@
   background: var(--map-scrim);
 }
 
+.home:has(.contents[open])::before {
+  background-color: #0009;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .home::before {
+    transition: background-color 150ms ease-out;
+  }
+
   .map-strip {
     animation: map-fade-in 400ms ease-out;
   }
@@ -85,7 +94,7 @@ nav {
   min-inline-size: 3rem;
   min-block-size: 3rem;
   box-sizing: border-box;
-  padding-inline: 0.35rem;
+  padding-inline: var(--nav-inline-padding);
   font-size: 1.375rem;
 }
 
@@ -145,7 +154,7 @@ summary:focus-visible {
   inline-size: max-content;
   max-inline-size: 80vw;
   margin: 0;
-  padding: 0.25rem;
+  padding-block: 0.25rem;
   text-align: end;
   list-style: none;
 }
@@ -156,7 +165,8 @@ summary:focus-visible {
 
 .contents li a {
   display: block;
-  padding: 0.35rem 0.65rem;
+  padding-block: 0.35rem;
+  padding-inline: 0.65rem var(--nav-inline-padding);
 }
 
 @media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem) {
