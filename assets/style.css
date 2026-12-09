@@ -13,8 +13,27 @@
 
 .home {
   min-block-size: 100dvh;
+}
+
+.home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(#000d 7rem, transparent 14rem),
     #000 url("hero-banner-2.avif") center / cover no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home::before {
+    animation: map-fade-in 400ms ease-out;
+  }
+}
+
+@keyframes map-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 body {
