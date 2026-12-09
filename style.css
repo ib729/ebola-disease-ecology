@@ -53,7 +53,6 @@ nav a {
   font-weight: bold;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.15em;
-  transition: background-color 600ms, color 600ms;
 }
 
 @media (hover: hover) {
@@ -61,7 +60,6 @@ nav a {
     background: #fff;
     color: #000;
     text-decoration: none;
-    transition: none;
   }
 }
 
@@ -69,14 +67,9 @@ nav a:focus-visible {
   background: #fff;
   color: #000;
   text-decoration: none;
-  transition: none;
 }
 
 :focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  nav a { transition: none; }
 }
