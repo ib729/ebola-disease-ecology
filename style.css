@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  background: #000;
+  color: #fff;
+  font: 1rem/1.65 ui-monospace, monospace;
+}
+
+body {
+  max-inline-size: 70ch;
+  margin: 0 auto;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem) 5rem;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' viewBox='0 0 12 16'%3E%3Cpath fill='white' d='M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v2h1v2h1v2H5v-2H4v-2H3v-1H2v1H1v1H0z'/%3E%3C/svg%3E") 0 0, auto;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+h1 {
+  max-inline-size: 14ch;
+  font-size: clamp(2rem, 8vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  scroll-margin-block-start: 1.5rem;
+}
+
+p {
+  margin-block: 1rem 0;
+}
+
+section {
+  border-block-start: 1px solid #fff4;
+  padding-block: 2rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-block-end: 2rem;
+}
+
+nav a {
+  border: 1px solid #fff;
+  padding: 0.4rem 0.7rem;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 600ms, color 600ms;
+}
+
+@media (hover: hover) {
+  nav a:hover {
+    background: #fff;
+    color: #000;
+    transition: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav a { transition: none; }
+}
