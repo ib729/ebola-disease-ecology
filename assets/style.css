@@ -63,6 +63,10 @@ body {
   /* Use the small viewport so collapsing mobile browser bars don't rescale the map. */
   min-block-size: 243svh;
   object-fit: cover;
+  /* Decorative, so keep it out of the long-press and right-click save menus. */
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 nav {
