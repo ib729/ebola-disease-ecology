@@ -1,17 +1,12 @@
 const contents = document.querySelector('.contents');
 const summary = contents.querySelector('summary');
-let closeTimer;
 
 contents.addEventListener('pointerenter', ({ pointerType }) => {
-  clearTimeout(closeTimer);
   if (pointerType === 'mouse') contents.open = true;
 });
 
 contents.addEventListener('pointerleave', ({ pointerType }) => {
-  if (pointerType !== 'mouse') return;
-  closeTimer = setTimeout(() => {
-    if (!contents.querySelector(':focus-visible')) contents.open = false;
-  }, 250);
+  if (pointerType === 'mouse' && !contents.querySelector(':focus-visible')) contents.open = false;
 });
 
 contents.addEventListener('focusout', ({ relatedTarget }) => {
