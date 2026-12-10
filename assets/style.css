@@ -44,7 +44,11 @@
   }
 
   .map-strip.is-loaded {
-    animation: map-fade-in 400ms ease-out;
+    animation: map-fade-in 400ms ease-out backwards paused;
+  }
+
+  .map-strip.is-animating {
+    animation-play-state: running;
   }
 }
 
