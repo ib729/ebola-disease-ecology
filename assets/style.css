@@ -15,6 +15,11 @@
   touch-action: manipulation;
   /* Stop vertical rubber-banding at the top/bottom without blocking horizontal swipe nav. */
   overscroll-behavior-y: none;
+  scrollbar-width: none;
+}
+
+:root::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
