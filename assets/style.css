@@ -13,6 +13,8 @@
   font: 1.0625rem/1.55 "Geist Serif", Georgia, serif;
   /* Keeps double-tap from zooming the page; pinch zoom still works. */
   touch-action: manipulation;
+  /* Stop vertical rubber-banding at the top/bottom without blocking horizontal swipe nav. */
+  overscroll-behavior-y: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
