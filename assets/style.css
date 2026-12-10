@@ -188,6 +188,11 @@ summary:focus-visible {
     padding-block-end: var(--bottom-nav-space);
   }
 
+  .map-strip {
+    /* Taller than one screen would crop this portrait map into a zoomed sliver on vertical screens. */
+    min-block-size: 100svh;
+  }
+
   .site-header {
     position: fixed;
     inset-inline: 0;
