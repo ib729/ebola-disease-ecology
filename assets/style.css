@@ -15,6 +15,12 @@
   touch-action: manipulation;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
 .home {
   --map-scrim: linear-gradient(#000d 7rem, transparent 14rem);
 }
