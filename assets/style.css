@@ -11,6 +11,8 @@
   background: #000;
   color: #fff;
   font: 1.0625rem/1.55 "Geist Serif", Georgia, serif;
+  /* Keeps double-tap from zooming the page; pinch zoom still works. */
+  touch-action: manipulation;
 }
 
 .home {
@@ -77,6 +79,10 @@ nav {
 
 .site-header {
   padding-block: 1.25rem 0.75rem;
+  /* The nav is chrome, not content: no selection UI from a long-press or double-tap. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .home .site-header {
