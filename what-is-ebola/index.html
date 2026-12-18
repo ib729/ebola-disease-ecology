@@ -70,8 +70,9 @@
   <script>
     const backToTop = document.querySelector('.back-to-top');
     const updateBackToTop = () => {
-      const atBottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight;
-      backToTop.hidden = !atBottom;
+      const nearBottom = window.scrollY > 0 &&
+        Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 120;
+      backToTop.hidden = !nearBottom;
     };
     window.addEventListener('scroll', updateBackToTop, { passive: true });
     window.addEventListener('resize', updateBackToTop);
