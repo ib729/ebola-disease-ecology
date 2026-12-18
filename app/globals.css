@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@custom-variant compact (@media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem));
+
+@theme inline {
+  --font-serif: var(--font-geist-serif), Georgia, serif;
+}
+
+:root {
+  --page-gutter: clamp(1rem, 6vw, 6rem);
+  --nav-inline-padding: 0.35rem;
+  color-scheme: dark;
+  background: #000;
+  color: #fff;
+  font: 1.0625rem/1.55 var(--font-geist-serif), Georgia, serif;
+  /* Keeps double-tap from zooming the page; pinch zoom still works. */
+  touch-action: manipulation;
+  /* Stop vertical rubber-banding at the top/bottom without blocking horizontal swipe nav. */
+  overscroll-behavior-y: none;
+  scrollbar-width: none;
+}
+
+:root::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+.home {
+  --map-scrim: linear-gradient(#000d 7rem, transparent 14rem);
+}
+
+.home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--map-scrim);
+}
+
+.home:has(.contents-menu[open])::before {
+  background-color: #0005;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home::before {
+    transition: background-color 150ms ease-out;
+  }
+
+  .map-strip.is-loaded {
+    animation: map-fade-in 400ms ease-out backwards paused;
+  }
+
+  .map-strip.is-animating {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .map-strip:not(.is-loaded) {
+    opacity: 0;
+  }
+}
+
+@keyframes map-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.map-strip {
+  min-block-size: 243svh;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+.site-header {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+a,
+summary {
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: #fff3;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) {
+  a:hover,
+  summary:hover {
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    text-shadow: none;
+  }
+}
+
+a:focus-visible,
+summary:focus-visible {
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.contents-menu summary {
+  list-style: none;
+}
+
+.contents-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.home .contents-menu ul {
+  background: transparent;
+  text-shadow: 0 0 4px #000, 0 1px 7px #000;
+}
+
+@media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem) {
+  :root {
+    --bottom-nav-space: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  .home {
+    --map-scrim: linear-gradient(to top, #000a var(--bottom-nav-space), transparent 12rem);
+  }
+
+  .page-shell,
+  .ebola-page {
+    padding-block-end: var(--bottom-nav-space);
+  }
+
+  .map-strip {
+    /* Taller than one screen would crop this portrait map into a zoomed sliver on vertical screens. */
+    min-block-size: 100svh;
+  }
+
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 2;
+    padding: 0.5rem var(--page-gutter) calc(0.5rem + env(safe-area-inset-bottom));
+    background: #000;
+  }
+
+  .home .site-header {
+    inset-block-start: auto;
+    inset-block-end: 0;
+    background: none;
+  }
+
+  .contents-menu ul {
+    inset-block-start: auto;
+    inset-block-end: 100%;
+    max-block-size: calc(100dvh - var(--bottom-nav-space) - 0.5rem);
+    overflow-y: auto;
+  }
+
+  .contents-menu li a {
+    display: grid;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 2.75rem;
+  }
+}
