@@ -13,6 +13,17 @@ export default function LivingWithEbolaPage() {
         </header>
 
         <article className="grid gap-y-[clamp(2rem,5vw,4rem)] compact:gap-y-8">
+          <ZoomableFigure
+            src="/assets/living-with-ebola-zayzay-mulba.avif"
+            alt="Ebola survivor Zayzay Mulba standing in green scrubs at MSF's ELWA-3 Ebola treatment center in Monrovia, Liberia."
+            width={1000}
+            height={669}
+            credit="Image credit: Malin Lager / MSF"
+            dialogId="living-with-ebola-zayzay-mulba-zoom-dialog"
+            dialogLabel="Enlarged portrait of Zayzay Mulba"
+            figureClassName="w-full max-w-[48rem] min-w-0 mx-auto my-0"
+          />
+
           <section className="text-section w-full max-w-[38rem] min-w-0 mx-auto">
             <p className="my-0">
               Zayzay Mulba’s story highlights the confusion and uncertainty
@@ -27,17 +38,6 @@ export default function LivingWithEbolaPage() {
               recognition.
             </p>
           </section>
-
-          <ZoomableFigure
-            src="/assets/living-with-ebola-zayzay-mulba.avif"
-            alt="Ebola survivor Zayzay Mulba standing in green scrubs at MSF's ELWA-3 Ebola treatment center in Monrovia, Liberia."
-            width={1000}
-            height={669}
-            credit="Image credit: Malin Lager / MSF"
-            dialogId="living-with-ebola-zayzay-mulba-zoom-dialog"
-            dialogLabel="Enlarged portrait of Zayzay Mulba"
-            figureClassName="w-full max-w-[48rem] min-w-0 mx-auto my-0"
-          />
         </article>
       </main>
       <BackToTop targetId="living-with-ebola-page-top" />
