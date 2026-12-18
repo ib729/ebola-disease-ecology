@@ -1,9 +1,10 @@
+import { BackToTop } from "@/components/BackToTop";
 import { PageShell } from "@/components/PageShell";
 
 export default function PolicyPage() {
   return (
-    <PageShell>
-      <main className="w-full max-w-[64rem] mx-auto py-[clamp(2rem,5vw,4rem)] compact:py-8">
+    <PageShell id="policy-page-top">
+      <main className="w-full max-w-[64rem] mx-auto pt-[clamp(2rem,5vw,4rem)] pb-40 compact:pt-8 compact:pb-16">
         <header className="mb-[clamp(2rem,5vw,4rem)] compact:mb-8">
           <h1 className="my-0 text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] text-center text-balance compact:text-[clamp(1.5rem,10vw,2.25rem)]">
             Policy Recommendations
@@ -19,6 +20,7 @@ export default function PolicyPage() {
           </p>
         </article>
       </main>
+      <BackToTop targetId="policy-page-top" />
     </PageShell>
   );
 }

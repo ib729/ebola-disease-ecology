@@ -153,7 +153,7 @@ summary:focus-visible {
 
   .page-shell,
   .ebola-page {
-    padding-block-end: var(--bottom-nav-space);
+    padding-block-end: calc(var(--bottom-nav-space) + 0.5rem);
   }
 
   .map-strip {
@@ -176,6 +176,11 @@ summary:focus-visible {
     background: none;
   }
 
+  .ebola-page .ebola-top-link,
+  .page-shell .ebola-top-link {
+    bottom: calc(var(--bottom-nav-space) + 1rem);
+  }
+
   .contents-menu ul {
     inset-block-start: auto;
     inset-block-end: 100%;
@@ -196,7 +201,8 @@ summary:focus-visible {
   color: #000;
 }
 
-.ebola-page .ebola-top-link[hidden] {
+.ebola-page .ebola-top-link[hidden],
+.page-shell .ebola-top-link[hidden] {
   display: none;
 }
 
@@ -258,7 +264,8 @@ summary:focus-visible {
 }
 
 @media (pointer: coarse) {
-  .ebola-page .ebola-top-link {
+  .ebola-page .ebola-top-link,
+  .page-shell .ebola-top-link {
     display: none;
   }
 }

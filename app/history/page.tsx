@@ -1,10 +1,11 @@
+import { BackToTop } from "@/components/BackToTop";
 import { PageShell } from "@/components/PageShell";
 import { ZoomableFigure } from "@/components/ZoomableFigure";
 
 export default function HistoryPage() {
   return (
-    <PageShell>
-      <main className="w-full max-w-[64rem] mx-auto py-[clamp(2rem,5vw,4rem)] compact:py-8">
+    <PageShell id="history-page-top">
+      <main className="w-full max-w-[64rem] mx-auto pt-[clamp(2rem,5vw,4rem)] pb-40 compact:pt-8 compact:pb-16">
         <header className="mb-[clamp(2rem,5vw,4rem)] compact:mb-8">
           <h1 className="my-0 text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] text-center text-balance">
             History and Medicalization
@@ -93,6 +94,7 @@ export default function HistoryPage() {
           />
         </article>
       </main>
+      <BackToTop targetId="history-page-top" />
     </PageShell>
   );
 }
