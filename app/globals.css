@@ -181,3 +181,55 @@ summary:focus-visible {
     min-block-size: 2.75rem;
   }
 }
+
+.ebola-page ::selection {
+  background: #fff;
+  color: #000;
+}
+
+.ebola-page .back-to-top[hidden] {
+  display: none;
+}
+
+.ebola-page .image-zoom-dialog[open] {
+  display: grid;
+  grid-template: 1fr / 1fr;
+}
+
+.ebola-page .image-zoom-dialog::backdrop {
+  background: #000d;
+}
+
+:root:has(.image-zoom-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ebola-page figure .photo-credit {
+    opacity: 0;
+  }
+
+  .ebola-page figure:hover .photo-credit,
+  .ebola-page figure:focus-within .photo-credit {
+    opacity: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  .ebola-page .back-to-top {
+    display: none;
+  }
+}
+
+@media (max-width: 42rem), (pointer: coarse) {
+  .ebola-page figure .photo-credit {
+    opacity: 1;
+    text-align: left;
+  }
+}
+
+@media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem) {
+  .ebola-page {
+    --page-gutter: clamp(1rem, 6vw, 2rem);
+  }
+}
