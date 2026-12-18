@@ -13,19 +13,19 @@ export default function HistoryPage() {
         </header>
 
         <article className="grid gap-y-[clamp(2rem,5vw,4rem)] compact:gap-y-8">
-          <section className="text-section w-full max-w-[38rem] min-w-0 mx-auto space-y-[1em]">
-            <p className="my-0">
+          <section className="text-section w-full max-w-[38rem] min-w-0 mx-auto space-y-[1.55em]">
+            <p>
               First identified in 1976 by a Belgian doctor, Peter Piot, Ebola
               quickly became a deadly, fast moving disease that mainly affects
               the African continent.
             </p>
-            <p className="my-0">
+            <p>
               The first “sighting” of Ebola came when Dr. Piot was sent a blood
               sample in a flask from a fellow Belgian doctor working in Zaire
               (now DRC), who was treating patients with a mysterious and fast
               moving illness and needed help in determining how to treat it.
             </p>
-            <p className="my-0">
+            <p>
               At first, it was thought to be marburg virus, which was discovered
               in 1967 and displays similar symptoms to Ebola, but under closer
               examination it was found to be something completely new that no
@@ -44,12 +44,12 @@ export default function HistoryPage() {
             figureClassName="w-full max-w-[36rem] min-w-0 mx-auto my-0"
           />
 
-          <section className="text-section w-full max-w-[38rem] min-w-0 mx-auto space-y-[1em]">
-            <p className="my-0">
+          <section className="text-section w-full max-w-[38rem] min-w-0 mx-auto space-y-[1.55em]">
+            <p>
               Dr. Piot then traveled to Zaire in order to see this outbreak
               first hand and try to contain it.
             </p>
-            <p className="my-0">
+            <p>
               He successfully set up quarantine zones and taught doctors and
               nurses in the small rural villages proper medical hygiene
               practices that would hopefully slow the spread of this virus.
