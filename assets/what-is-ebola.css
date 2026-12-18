@@ -1,0 +1,196 @@
+/* What Is Ebola layout; the base theme, navigation, and dialogs remain in style.css. */
+.ebola-page {
+  max-inline-size: none;
+  padding-inline: 0;
+}
+
+.ebola-page .site-header {
+  padding-inline: var(--page-gutter);
+}
+
+.ebola-page .site-header nav {
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+.ebola-page .hero {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  min-block-size: 80svh;
+  padding: clamp(2rem, 5vw, 4rem) var(--page-gutter);
+}
+
+.ebola-page .hero-title {
+  inline-size: 100%;
+  max-inline-size: 38rem;
+  min-inline-size: 0;
+  margin: 0 auto;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ebola-page .hero-figure {
+  justify-self: center;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  min-inline-size: 0;
+  margin: 0 auto;
+}
+
+.ebola-page .article {
+  display: grid;
+  grid-template-columns: minmax(1rem, 1fr) minmax(0, 38rem) minmax(1rem, 1fr);
+  align-items: start;
+  row-gap: clamp(2rem, 5vw, 4rem);
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding-block: 2rem 5rem;
+}
+
+.ebola-page .text-section {
+  grid-column: 2;
+  min-inline-size: 0;
+}
+
+.ebola-page .visual-section {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-inline: var(--page-gutter);
+}
+
+.ebola-page .map-figure {
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  min-inline-size: 0;
+  margin: 0 auto;
+}
+
+.ebola-page .photo-credit {
+  text-align: right;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ebola-page figure .photo-credit {
+    opacity: 0;
+  }
+
+  .ebola-page figure:hover .photo-credit,
+  .ebola-page figure:focus-within .photo-credit {
+    opacity: 1;
+  }
+}
+
+/* Match link and image widths so hover/focus backgrounds cannot show as side bars. */
+.ebola-page .hero-figure > a,
+.ebola-page .map-figure > a {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-inline: auto;
+}
+
+.ebola-page .hero-figure img,
+.ebola-page .map-figure img {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: 0;
+  object-fit: contain;
+}
+
+.ebola-page .back-to-top {
+  position: fixed;
+  inset-inline-end: max(var(--page-gutter), env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  padding: 0 var(--nav-inline-padding);
+  color: inherit;
+  background: transparent;
+  font-size: 1.375rem;
+  line-height: inherit;
+  text-decoration: underline;
+}
+
+.ebola-page .back-to-top[hidden] {
+  display: none;
+}
+
+.ebola-page .back-to-top:hover,
+.ebola-page .back-to-top:focus-visible {
+  color: #000;
+  background: #fff;
+  text-decoration: none;
+}
+
+@media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem) {
+  .ebola-page {
+    --page-gutter: clamp(1rem, 6vw, 2rem);
+  }
+
+  .ebola-page .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: calc(1rem + 0.35rem + 1.04rem);
+    min-block-size: 0;
+    padding-block: 1rem 0;
+  }
+
+  .ebola-page .hero-title {
+    font-size: clamp(2.25rem, 12vw, 4rem);
+  }
+
+  .ebola-page .hero-figure {
+    max-inline-size: 28rem;
+  }
+
+  .ebola-page .article {
+    grid-template-columns: minmax(var(--page-gutter), 1fr) minmax(0, 38rem) minmax(var(--page-gutter), 1fr);
+    row-gap: 1rem;
+    padding-block: 0 1rem;
+  }
+
+  .ebola-page figcaption {
+    margin-block-start: 0.35rem;
+  }
+
+  .ebola-page .text-section p {
+    margin-block: 0 1rem;
+    text-align: justify;
+  }
+
+  .ebola-page .text-section:first-child p {
+    margin-block-start: 1rem;
+  }
+
+  .ebola-page .back-to-top {
+    display: none;
+  }
+}
+
+@media (max-width: 42rem), (pointer: coarse) {
+  .ebola-page figure .photo-credit {
+    opacity: 1;
+    text-align: left;
+  }
+}
+
+.ebola-page ::selection { background: #fff; color: #000; }

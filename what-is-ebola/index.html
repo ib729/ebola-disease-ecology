@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ebola Disease Ecology</title>
+  <link rel="stylesheet" href="../assets/style.css?v=1efd12f5f0b6">
+  <link rel="stylesheet" href="../assets/what-is-ebola.css">
+  <link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+  <script src="../assets/contents.js" defer></script>
+</head>
+<body class="ebola-page" id="top">
+  <header class="site-header">
+    <nav aria-label="Sections">
+      <a href="../">Home</a>
+      <details class="contents">
+        <summary>Contents</summary>
+        <ul>
+          <li><a href="../what-is-ebola/" aria-current="page">What is Ebola?</a></li>
+          <li><a href="../history/">History and Medicalization</a></li>
+          <li><a href="../who-gets-sick/">Who Gets Sick and Why</a></li>
+          <li><a href="../living-with-ebola/">Living with Ebola</a></li>
+          <li><a href="../policy/">Policy Recommendations</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <header class="hero">
+    <h1 class="hero-title">What is Ebola?</h1>
+    <figure class="hero-figure">
+      <a href="../assets/ebola-virus.avif" class="image-zoom-link" aria-haspopup="dialog" aria-controls="virus-zoom-dialog">
+        <img src="../assets/ebola-virus.avif" alt="Colorized microscopic image of thread-like Ebola virus particles on a pink background." width="550" height="367" loading="lazy" decoding="async">
+      </a>
+      <figcaption class="photo-credit">Photo credit: Boston University</figcaption>
+    </figure>
+  </header>
+
+  <main class="article">
+    <section class="text-section">
+      <p>Ebola causes the overall function of the cardiovascular system and various organ systems to diminish, demonstrating through both “dry” and “wet” symptoms. “Dry” symptoms include fever, aches, and fatigue, while “wet” symptoms include diarrhea, vomiting, and bleeding. Ebola is also known to cause hemorrhaging, hence its denotation as a viral hemorrhagic fever.</p>
+    </section>
+    <section class="visual-section">
+      <figure class="map-figure">
+        <a href="../assets/ebola-outbreak-map.avif" class="image-zoom-link" aria-haspopup="dialog" aria-controls="map-zoom-dialog">
+          <img src="../assets/ebola-outbreak-map.avif" alt="Map of reported Ebola outbreaks in Africa since 1976; circle size shows case count and color shows virus species, with outbreaks concentrated in West and Central Africa." width="1600" height="2000" loading="lazy" decoding="async">
+        </a>
+        <figcaption>
+          <small class="photo-credit">Photo credit: CDC Ebola Outbreaks</small>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="text-section">
+      <p>As a zoonotic disease, it is generally considered to have been introduced to human hosts through infected organisms like fruit bats and porcupines. Ebola can also only be passed from person to person through contact with infected fluids, and is notably not airborne. This leads to a much lower infection rate than diseases like COVID-19. According to the CDC, in the past 50 years, ebola has caused 35,000 cases compared to COVID-19’s hundreds of millions since 2020 (“Ebola Disease Basics” 2026). While this is true, it’s also important to note that case reports from West and Central Africa are generally underreported because of conflict in the region interfering with proper data being collected, as well as a lack of healthcare professionals to document as such.</p>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#top" hidden>Back to top</a>
+
+  <dialog class="image-zoom-dialog" id="virus-zoom-dialog" aria-label="Enlarged Ebola virus image">
+    <img src="../assets/ebola-virus.avif" alt="Colorized microscopic image of thread-like Ebola virus particles on a pink background." width="550" height="367" decoding="async">
+  </dialog>
+
+  <dialog class="image-zoom-dialog" id="map-zoom-dialog" aria-label="Enlarged Ebola outbreak map">
+    <img src="../assets/ebola-outbreak-map.avif" alt="Map of reported Ebola outbreaks in Africa since 1976; circle size shows case count and color shows virus species, with outbreaks concentrated in West and Central Africa." width="1600" height="2000" decoding="async">
+  </dialog>
+
+  <script>
+    const backToTop = document.querySelector('.back-to-top');
+    const updateBackToTop = () => {
+      const atBottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight;
+      backToTop.hidden = !atBottom;
+    };
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    window.addEventListener('resize', updateBackToTop);
+    updateBackToTop();
+  </script>
+</body>
+</html>
