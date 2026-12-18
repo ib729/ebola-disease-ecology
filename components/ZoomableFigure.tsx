@@ -12,6 +12,7 @@ interface ZoomableFigureProps {
   dialogId: string;
   dialogLabel: string;
   figureClassName: string;
+  priority?: boolean;
 }
 
 export function ZoomableFigure({
@@ -24,6 +25,7 @@ export function ZoomableFigure({
   dialogId,
   dialogLabel,
   figureClassName,
+  priority = false,
 }: ZoomableFigureProps) {
   const linkRef = useRef<HTMLAnchorElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -87,7 +89,8 @@ export function ZoomableFigure({
             alt={alt}
             width={width}
             height={height}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             decoding="async"
             className="block w-full max-w-full h-auto mx-0 object-contain"
           />
@@ -118,6 +121,8 @@ export function ZoomableFigure({
           alt={alt}
           width={width}
           height={height}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           className="block w-full h-full min-w-0 min-h-0 object-contain"
         />

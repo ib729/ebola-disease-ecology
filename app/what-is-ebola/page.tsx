@@ -13,6 +13,7 @@ export default function WhatIsEbolaPage() {
         </h1>
         <ZoomableFigure
           src="/assets/ebola-virus.avif"
+          priority
           alt="Colorized microscopic image of thread-like Ebola virus particles on a pink background."
           width={550}
           height={367}
