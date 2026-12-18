@@ -24,7 +24,7 @@ export default function WhatIsEbolaPage() {
         />
       </header>
 
-      <main className="article grid grid-cols-[minmax(1rem,1fr)_minmax(0,38rem)_minmax(1rem,1fr)] items-start gap-y-[clamp(2rem,5vw,4rem)] w-full max-w-none mx-0 pt-8 pb-20 compact:grid-cols-[minmax(var(--page-gutter),1fr)_minmax(0,38rem)_minmax(var(--page-gutter),1fr)] compact:gap-y-4 compact:pt-0 compact:pb-4">
+      <main className="article grid grid-cols-[minmax(1rem,1fr)_minmax(0,38rem)_minmax(1rem,1fr)] items-start gap-y-[clamp(2rem,5vw,4rem)] w-full max-w-none mx-0 pt-8 pb-40 compact:grid-cols-[minmax(var(--page-gutter),1fr)_minmax(0,38rem)_minmax(var(--page-gutter),1fr)] compact:gap-y-4 compact:pt-0 compact:pb-16">
         <section className="text-section col-start-2 min-w-0">
           <p className="my-[1em] compact:mt-4 compact:mb-4 compact:text-justify">
             Ebola causes the overall function of the cardiovascular system and
