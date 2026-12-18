@@ -1,9 +1,10 @@
+import { BackToTop } from "@/components/BackToTop";
 import { PageShell } from "@/components/PageShell";
 import { ZoomableFigure } from "@/components/ZoomableFigure";
 
 export default function WhoGetsSickPage() {
   return (
-    <PageShell>
+    <PageShell id="who-gets-sick-page-top">
       <main className="w-full max-w-[64rem] mx-auto pt-[clamp(2rem,5vw,4rem)] pb-40 compact:pt-8 compact:pb-16">
         <header className="mb-[clamp(2rem,5vw,4rem)] compact:mb-8">
           <h1 className="my-0 text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] text-center text-balance compact:text-[clamp(1.5rem,10vw,2.25rem)]">
@@ -125,6 +126,7 @@ export default function WhoGetsSickPage() {
           </section>
         </article>
       </main>
+      <BackToTop targetId="who-gets-sick-page-top" />
     </PageShell>
   );
 }
