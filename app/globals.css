@@ -56,6 +56,10 @@
     transition: background-color 150ms ease-out;
   }
 
+  .site-header {
+    transition: transform 200ms ease-out;
+  }
+
   .page-shell,
   .ebola-page {
     animation: map-fade-in 400ms ease-out backwards;
@@ -156,6 +160,10 @@ summary:focus-visible {
     padding-block-end: calc(var(--bottom-nav-space) + 0.5rem);
   }
 
+  .text-section {
+    text-align: justify;
+  }
+
   .map-strip {
     /* Taller than one screen would crop this portrait map into a zoomed sliver on vertical screens. */
     min-block-size: 100svh;
@@ -168,6 +176,11 @@ summary:focus-visible {
     z-index: 2;
     padding: 0.5rem var(--page-gutter) calc(0.5rem + env(safe-area-inset-bottom));
     background: #000;
+  }
+
+  .site-header[data-hidden="true"]:not(:has(.contents-menu[open])):not(:focus-within) {
+    transform: translateY(100%);
+    pointer-events: none;
   }
 
   .home .site-header {

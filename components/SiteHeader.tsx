@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SECTIONS } from "@/lib/sections";
 
 type HeaderVariant = "default" | "home" | "ebola";
@@ -20,6 +20,7 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
   const currentPath = normalizePath(pathname);
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
 
   useEffect(() => {
     const details = detailsRef.current;
@@ -77,6 +78,49 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
     if (detailsRef.current) {
       detailsRef.current.open = false;
     }
+    setHiddenOnScroll(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    let lastY = Math.max(0, window.scrollY);
+    let anchorY = lastY;
+    let scrollingDown = false;
+
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (detailsRef.current?.open || y <= 8) {
+        setHiddenOnScroll(false);
+        lastY = y;
+        anchorY = y;
+        return;
+      }
+
+      const delta = y - lastY;
+      if (delta === 0) return;
+
+      if (delta > 0) {
+        if (!scrollingDown) {
+          scrollingDown = true;
+          anchorY = lastY;
+        }
+        if (y - anchorY > 12) {
+          setHiddenOnScroll(true);
+        }
+      } else {
+        if (scrollingDown) {
+          scrollingDown = false;
+          anchorY = lastY;
+        }
+        if (anchorY - y > 4) {
+          setHiddenOnScroll(false);
+        }
+      }
+
+      lastY = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
   const headerClass =
@@ -97,7 +141,10 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
     "grid place-items-center min-w-12 min-h-12 box-border px-[var(--nav-inline-padding)] text-[1.375rem]";
 
   return (
-    <header className={headerClass}>
+    <header
+      className={headerClass}
+      data-hidden={hiddenOnScroll ? "true" : undefined}
+    >
       <nav aria-label="Sections" className={navClass + " px-2 compact:px-0"}>
         <Link
           href="/"
