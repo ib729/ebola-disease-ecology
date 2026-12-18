@@ -196,7 +196,7 @@ summary:focus-visible {
   }
 }
 
-.ebola-page ::selection {
+::selection {
   background: #fff;
   color: #000;
 }
