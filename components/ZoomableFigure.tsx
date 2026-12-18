@@ -99,7 +99,7 @@ export function ZoomableFigure({
             </small>
           </figcaption>
         ) : (
-          <figcaption className="photo-credit block mt-[0.35rem] text-[#aaa] text-[0.8rem] leading-[1.3] text-right compact:mt-[0.35rem]">
+          <figcaption className="photo-credit block mt-[0.35rem] text-[#aaa] text-[0.8rem] leading-[1.3] text-right">
             {credit}
           </figcaption>
         )}

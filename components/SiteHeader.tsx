@@ -102,13 +102,17 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
         <Link
           href="/"
           aria-current={currentPath === "/" ? "page" : undefined}
-          className={`${navItemClass} ${variant === "ebola" ? "justify-self-start" : ""}`}
+          className={variant === "ebola" ? `${navItemClass} justify-self-start` : navItemClass}
         >
           Home
         </Link>
         <details
           ref={detailsRef}
-          className={`contents-menu relative block ${variant === "ebola" ? "justify-self-end" : ""}`}
+          className={
+            variant === "ebola"
+              ? "contents-menu relative block justify-self-end"
+              : "contents-menu relative block"
+          }
         >
           <summary ref={summaryRef} className={navItemClass}>
             Contents

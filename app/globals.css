@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
-@custom-variant compact (@media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem));
+@custom-variant compact {
+  @media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem) {
+    @slot;
+  }
+}
 
 @theme inline {
   --font-serif: var(--font-geist-serif), Georgia, serif;
@@ -191,12 +195,12 @@ summary:focus-visible {
   display: none;
 }
 
-.ebola-page .image-zoom-dialog[open] {
+.image-zoom-dialog[open] {
   display: grid;
   grid-template: 1fr / 1fr;
 }
 
-.ebola-page .image-zoom-dialog::backdrop {
+.image-zoom-dialog::backdrop {
   background: #000d;
 }
 
@@ -205,12 +209,12 @@ summary:focus-visible {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ebola-page figure .photo-credit {
+  figure .photo-credit {
     opacity: 0;
   }
 
-  .ebola-page figure:hover .photo-credit,
-  .ebola-page figure:focus-within .photo-credit {
+  figure:hover .photo-credit,
+  figure:focus-within .photo-credit {
     opacity: 1;
   }
 }
@@ -222,7 +226,7 @@ summary:focus-visible {
 }
 
 @media (max-width: 42rem), (pointer: coarse) {
-  .ebola-page figure .photo-credit {
+  figure .photo-credit {
     opacity: 1;
     text-align: left;
   }

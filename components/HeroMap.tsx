@@ -4,9 +4,11 @@ import { useCallback, useEffect, useRef } from "react";
 
 export function HeroMap() {
   const imgRef = useRef<HTMLImageElement>(null);
+  const revealedRef = useRef(false);
 
   const reveal = useCallback((img: HTMLImageElement) => {
-    if (img.classList.contains("is-loaded")) return;
+    if (revealedRef.current) return;
+    revealedRef.current = true;
     img
       .decode()
       .catch(() => {})
