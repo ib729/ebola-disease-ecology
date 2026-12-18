@@ -209,6 +209,27 @@ summary:focus-visible {
   background: #000d;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .image-zoom-dialog[open] {
+    animation: image-zoom-in 200ms ease-out;
+  }
+
+  .image-zoom-dialog[open]::backdrop {
+    animation: map-fade-in 200ms ease-out;
+  }
+}
+
+@keyframes image-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 :root:has(.image-zoom-dialog[open]) {
   overflow: hidden;
 }
