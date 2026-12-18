@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const geistSerif = localFont({
@@ -27,7 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={geistSerif.variable}>
-      <body className="m-0">{children}</body>
+      <body className="m-0">
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
