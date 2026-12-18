@@ -262,4 +262,8 @@ summary:focus-visible {
   .ebola-page {
     --page-gutter: clamp(1rem, 6vw, 2rem);
   }
+
+  .ebola-page .site-header {
+    --page-gutter: clamp(1rem, 6vw, 6rem);
+  }
 }

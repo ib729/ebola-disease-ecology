@@ -6,9 +6,11 @@ interface PageShellProps {
 
 export function PageShell({ children }: PageShellProps) {
   return (
-    <div className="page-shell max-w-[72rem] mx-auto px-[var(--page-gutter)]">
-      <SiteHeader />
-      {children}
-    </div>
+    <>
+      <SiteHeader variant="ebola" />
+      <div className="page-shell max-w-[72rem] mx-auto px-[var(--page-gutter)]">
+        {children}
+      </div>
+    </>
   );
 }
