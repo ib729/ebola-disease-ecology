@@ -26,10 +26,10 @@ export default function PolicyPage() {
             height={1154}
             credit={
               <>
-                Photo: Ben Park /{" "}
+                Image credit: Ben Park /{" "}
                 <a href="https://www.flickr.com/photos/cdcglobal/14877907807/">CDC Global</a>,{" "}
                 <a href="https://commons.wikimedia.org/wiki/File:PPE_demonstration.jpg">source</a>,{" "}
-                <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (converted to AVIF)
+                <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
               </>
             }
             dialogId="policy-ppe-zoom-dialog"
@@ -50,10 +50,10 @@ export default function PolicyPage() {
             height={1500}
             credit={
               <>
-                Photo:{" "}
+                Image credit:{" "}
                 <a href="https://www.flickr.com/photos/cdcglobal/14952578728/">CDC Global</a>,{" "}
                 <a href="https://commons.wikimedia.org/wiki/File:Infrared_thermometer_training.jpg">source</a>,{" "}
-                <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (resized and converted to AVIF)
+                <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
               </>
             }
             dialogId="policy-infrared-thermometer-zoom-dialog"

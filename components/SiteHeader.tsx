@@ -98,7 +98,7 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
 
   return (
     <header className={headerClass}>
-      <nav aria-label="Sections" className={navClass + " px-2"}>
+      <nav aria-label="Sections" className={navClass + " px-2 compact:px-0"}>
         <Link
           href="/"
           aria-current={currentPath === "/" ? "page" : undefined}

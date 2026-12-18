@@ -286,3 +286,14 @@ summary:focus-visible {
     --page-gutter: clamp(1rem, 6vw, 6rem);
   }
 }
+
+/* Keep the first figure below the initial viewport without padding tall intros. */
+.history-intro {
+  min-height: calc(100svh - 5rem - clamp(2rem, 5vw, 4rem) - clamp(2rem, 5vw, 4rem) + 0.5rem);
+}
+
+@media (max-width: 42rem), (pointer: coarse) and (max-height: 30rem) {
+  .history-intro {
+    min-height: calc(100svh - 4rem + 0.5rem);
+  }
+}

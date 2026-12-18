@@ -6,33 +6,33 @@ export default function HistoryPage() {
   return (
     <PageShell id="history-page-top">
       <main className="w-full max-w-[64rem] mx-auto pt-[clamp(2rem,5vw,4rem)] pb-40 compact:pt-8 compact:pb-16">
-        <header className="mb-[clamp(2rem,5vw,4rem)] compact:mb-8">
-          <h1 className="my-0 text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] text-center text-balance">
-            History and Medicalization
-          </h1>
-        </header>
-
         <article className="grid gap-y-[clamp(2rem,5vw,4rem)] compact:gap-y-8">
-          <section className="text-section w-full max-w-[38rem] min-w-0 mx-auto space-y-[1.55em]">
-            <p>
-              First identified in 1976 by a Belgian doctor, Peter Piot, Ebola
-              quickly became a deadly, fast moving disease that mainly affects
-              the African continent.
-            </p>
-            <p>
-              The first “sighting” of Ebola came when Dr. Piot was sent a blood
-              sample in a flask from a fellow Belgian doctor working in Zaire
-              (now DRC), who was treating patients with a mysterious and fast
-              moving illness and needed help in determining how to treat it.
-            </p>
-            <p>
-              At first, it was thought to be marburg virus, which was discovered
-              in 1967 and displays similar symptoms to Ebola, but under closer
-              examination it was found to be something completely new that no
-              one had encountered before.
-            </p>
-          </section>
-
+          <div className="history-intro flow-root">
+            <header className="mb-[clamp(2rem,5vw,4rem)] compact:mb-8">
+              <h1 className="my-0 text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] text-center text-balance">
+                History and Medicalization
+              </h1>
+            </header>
+            <section className="text-section w-full max-w-[38rem] min-w-0 mx-auto space-y-[1.55em]">
+              <p>
+                First identified in 1976 by a Belgian doctor, Peter Piot, Ebola
+                quickly became a deadly, fast moving disease that mainly affects
+                the African continent.
+              </p>
+              <p>
+                The first “sighting” of Ebola came when Dr. Piot was sent a blood
+                sample in a flask from a fellow Belgian doctor working in Zaire
+                (now DRC), who was treating patients with a mysterious and fast
+                moving illness and needed help in determining how to treat it.
+              </p>
+              <p>
+                At first, it was thought to be marburg virus, which was discovered
+                in 1967 and displays similar symptoms to Ebola, but under closer
+                examination it was found to be something completely new that no
+                one had encountered before.
+              </p>
+            </section>
+          </div>
           <ZoomableFigure
             src="/assets/history-outbreaks-1976-2016.avif"
             alt="Timeline of Ebolavirus outbreaks from 1976 to 2016 and a bar chart comparing survived and fatal cases, with a much higher case total in 2014–2016 than in 1976–2014."
