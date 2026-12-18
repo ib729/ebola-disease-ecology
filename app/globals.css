@@ -200,6 +200,18 @@ summary:focus-visible {
   display: none;
 }
 
+@media (scripting: enabled) {
+  .zoomable-image:not(.is-loaded) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .zoomable-image {
+    transition: opacity 150ms ease-out;
+  }
+}
+
 .image-zoom-dialog[open] {
   display: grid;
   grid-template: 1fr / 1fr;

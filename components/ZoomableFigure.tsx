@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 interface ZoomableFigureProps {
   src: string;
@@ -28,8 +28,19 @@ export function ZoomableFigure({
   priority = false,
 }: ZoomableFigureProps) {
   const linkRef = useRef<HTMLAnchorElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogImgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    for (const image of [imageRef.current, dialogImgRef.current]) {
+      if (image?.complete) image.classList.add("is-loaded");
+    }
+  }, []);
+
+  const revealImage = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    event.currentTarget.classList.add("is-loaded");
+  };
 
   const handleLinkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -85,6 +96,7 @@ export function ZoomableFigure({
           onClick={handleLinkClick}
         >
           <img
+            ref={imageRef}
             src={src}
             alt={alt}
             width={width}
@@ -92,7 +104,9 @@ export function ZoomableFigure({
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             decoding="async"
-            className="block w-full max-w-full h-auto mx-0 object-contain"
+            onLoad={revealImage}
+            onError={revealImage}
+            className="zoomable-image block w-full max-w-full h-auto mx-0 object-contain"
           />
         </a>
         {creditAsSmall ? (
@@ -124,7 +138,9 @@ export function ZoomableFigure({
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
-          className="block w-full h-full min-w-0 min-h-0 object-contain"
+          onLoad={revealImage}
+          onError={revealImage}
+          className="zoomable-image block w-full h-full min-w-0 min-h-0 object-contain"
         />
       </dialog>
     </>
