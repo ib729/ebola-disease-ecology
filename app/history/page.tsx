@@ -35,8 +35,8 @@ export default function HistoryPage() {
           <ZoomableFigure
             src="/assets/history-outbreaks-1976-2016.avif"
             alt="Timeline of Ebolavirus outbreaks from 1976 to 2016 and a bar chart comparing survived and fatal cases, with a much higher case total in 2014–2016 than in 1976–2014."
-            width={549}
-            height={364}
+            width={1479}
+            height={973}
             credit="Image credit: CDC’s Division of Creative Services"
             dialogId="history-outbreaks-zoom-dialog"
             dialogLabel="Enlarged Ebolavirus outbreaks chart"
