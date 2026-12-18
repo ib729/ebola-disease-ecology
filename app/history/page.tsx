@@ -6,7 +6,7 @@ export default function HistoryPage() {
     <PageShell>
       <main className="w-full max-w-[64rem] mx-auto py-[clamp(2rem,5vw,4rem)] compact:py-8">
         <header className="mb-[clamp(2rem,5vw,4rem)] compact:mb-8">
-          <h1 className="my-0 text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] text-balance">
+          <h1 className="my-0 text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] text-center text-balance">
             History and Medicalization
           </h1>
         </header>
