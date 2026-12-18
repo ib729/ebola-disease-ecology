@@ -26,9 +26,9 @@ export function BackToTop() {
 
   return (
     <a
-      href="#top"
+      href="#ebola-page-top"
       hidden={!visible}
-      className="back-to-top fixed right-[max(var(--page-gutter),env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[1] box-border grid place-items-center min-w-12 min-h-12 px-[var(--nav-inline-padding)] text-inherit bg-transparent text-[1.375rem] underline"
+      className="ebola-top-link fixed right-[max(var(--page-gutter),env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[1] box-border grid place-items-center min-w-12 min-h-12 px-[var(--nav-inline-padding)] text-inherit bg-transparent text-[1.375rem] underline"
     >
       Back to top
     </a>

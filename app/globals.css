@@ -196,7 +196,7 @@ summary:focus-visible {
   color: #000;
 }
 
-.ebola-page .back-to-top[hidden] {
+.ebola-page .ebola-top-link[hidden] {
   display: none;
 }
 
@@ -225,7 +225,7 @@ summary:focus-visible {
 }
 
 @media (pointer: coarse) {
-  .ebola-page .back-to-top {
+  .ebola-page .ebola-top-link {
     display: none;
   }
 }

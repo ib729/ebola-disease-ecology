@@ -4,7 +4,7 @@ import { ZoomableFigure } from "@/components/ZoomableFigure";
 
 export default function WhatIsEbolaPage() {
   return (
-    <div className="ebola-page" id="top">
+    <div className="ebola-page" id="ebola-page-top">
       <SiteHeader variant="ebola" />
 
       <header className="hero box-border w-full max-w-[64rem] mx-auto grid grid-cols-2 items-center gap-[clamp(2rem,5vw,4rem)] min-h-[80svh] py-[clamp(2rem,5vw,4rem)] px-[var(--page-gutter)] compact:grid-cols-1 compact:content-start compact:gap-[calc(1rem+0.35rem+1.04rem)] compact:min-h-0 compact:pt-4 compact:pb-0">
