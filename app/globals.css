@@ -56,6 +56,11 @@
     transition: background-color 150ms ease-out;
   }
 
+  .page-shell,
+  .ebola-page {
+    animation: map-fade-in 400ms ease-out backwards;
+  }
+
   .map-strip.is-loaded {
     animation: map-fade-in 400ms ease-out backwards paused;
   }
