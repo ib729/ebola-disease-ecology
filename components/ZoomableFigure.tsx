@@ -7,7 +7,7 @@ interface ZoomableFigureProps {
   alt: string;
   width: number;
   height: number;
-  credit: string;
+  credit: React.ReactNode;
   creditAsSmall?: boolean;
   dialogId: string;
   dialogLabel: string;
